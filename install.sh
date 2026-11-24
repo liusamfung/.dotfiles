@@ -452,8 +452,11 @@ summary() {
 
   Left for you (they need a person):
     - open a new terminal (or: exec zsh -l) so the new shell files take effect
-    - gh auth login                      (GitHub CLI)
-    - 1Password: turn on the SSH agent   (the SSH config uses its socket)
+    - gh auth login                      (GitHub CLI; choose HTTPS)
+    - gh auth setup-git                  (git uses the gh token for GitHub, no SSH key needed)
+    - git config --global url."https://github.com/".insteadOf "git@github.com:"
+                                         (old SSH remotes keep working over HTTPS)
+    - 1Password SSH agent                (optional: only for other SSH servers, not for GitHub)
     - sf org login web --alias <name>    (Salesforce orgs)
     - claude                             (log in; lazygit's <C-a> commit message uses it)
     - kitty: set it as your terminal; the font is JetBrainsMono Nerd Font

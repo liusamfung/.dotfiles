@@ -73,8 +73,11 @@ Para proyectos React Native + Expo con Supabase (NeighborGood). Es opcional: no 
 ## Al terminar (a mano)
 
 - Abrir una terminal nueva (o `exec zsh -l`).
-- `gh auth login`
-- Activar el agente SSH de 1Password.
+- `gh auth login` (elegir HTTPS).
+- `gh auth setup-git` (git usa el token de gh para GitHub; no hace falta llave SSH).
+- `git config --global url."https://github.com/".insteadOf "git@github.com:"` (los remotos antiguos por SSH siguen
+  funcionando por HTTPS).
+- Opcional: activar el agente SSH de 1Password (solo para otros servidores SSH; GitHub ya no lo usa).
 - `sf org login web --alias <nombre>`
 - Iniciar sesión en `claude` (lo usa el atajo `<C-a>` de lazygit para el mensaje de commit).
 - Poner kitty como terminal (la fuente es JetBrainsMono Nerd Font).
