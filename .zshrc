@@ -36,7 +36,8 @@ alias e='exit'
 alias kanata-check="~/Dev/Tools/kanata/target/release/kanata -c ~/dotfiles/kanata/config.kbd --check"
 alias kanata-fmt="python3 ~/dotfiles/kanata/tools/fmt.py"
 # config/kanata: variable 'lrld' reloads everything inside your layers — defsrc, deflayer, defalias, defchords, etc. It does not reload anything in the defcfg block related to which physical device kanata is attached to (things like macos-dev-names-include/exclude)
-alias kanata-restart="~/Dev/Tools/kanata/target/release/kanata -c ~/dotfiles/kanata/config.kbd --check && sudo launchctl kickstart -k system/com.liusam.kanata"  
+# kanata-restart also recovers a paused service: `enable` removes the mark left by kanata-pause, and when the service is not loaded `kickstart` fails, so `bootstrap` loads it (RunAtLoad then starts it).
+alias kanata-restart="~/Dev/Tools/kanata/target/release/kanata -c ~/dotfiles/kanata/config.kbd --check && sudo launchctl enable system/com.liusam.kanata && { sudo launchctl kickstart -k system/com.liusam.kanata 2>/dev/null || sudo launchctl bootstrap system /Library/LaunchDaemons/com.liusam.kanata.plist; }"
 
 alias close-apps="$HOME/dotfiles/scripts/close-apps.sh"
 alias startup-apps="$HOME/dotfiles/scripts/startup-apps.sh"

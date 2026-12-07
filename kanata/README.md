@@ -68,7 +68,8 @@ kanata -c ~/dotfiles/kanata/config.kbd --check
 
 Dice `config file is valid` o señala el archivo y la línea. Hazlo siempre antes de reiniciar kanata: si la config no
 parsea, kanata no arranca y te quedas sin teclado remapeado. En mi `.zshrc` hay dos alias: `kanata-check` (solo valida)
-y `kanata-restart` (valida y, si pasa, reinicia el daemon de macOS).
+y `kanata-restart` (valida y, si pasa, reinicia el daemon de macOS; si estaba en pausa con `kanata-pause`, también lo
+vuelve a habilitar y cargar).
 
 Con kitty, `kitty/sessions/dotfiles.kitty-session` abre un panel que vuelve a ejecutar `--check` cada vez que guardas
 cualquier `.kbd` bajo `kanata/` (necesita `fswatch`).
