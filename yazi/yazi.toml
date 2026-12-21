@@ -22,7 +22,7 @@ prepend_rules = [
   { mime = "image/gif",     use = [ "imagen", "reveal" ] },
   { mime = "image/*",       use = [ "imagen", "reveal" ] },
 
-  # { mime = "application/pdf", use = "docs" },
+  { mime = "application/pdf", use = [ "docs", "reveal" ] },
 
   # NOTE: `o` siempre ejecuta el PRIMER opener de la lista (play = IINA) y Shift+O muestra el menu.
   # "voicememo" va segundo para no cambiar lo que hace `o`.
@@ -39,7 +39,7 @@ video_all = [
 ]
 
 docs = [
-    { run = 'open -a "Firefox" %s', block = true, for = "unix" },
+    { run = 'open -a "Avior" %s', block = true, for = "macos" },
 ]
 imagen = [
     { run = 'open -a "Phoenix Slides" %s', desc = "Abrir con Phoenix Slides", block = true, for = "macos" },
