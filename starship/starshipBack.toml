@@ -223,4 +223,5 @@ style = "#F5C2E7"
 symbol = " "
 
 [gcloud]
-detect_env_vars = [ "GOOGLE_CLOUD_PROJECT", "GCLOUD_PROJECT" ]ormat = '[ $symbol ]($style)'
+detect_env_vars = [ "GOOGLE_CLOUD_PROJECT", "GCLOUD_PROJECT" ]
+format = '[ $symbol ]($style)'

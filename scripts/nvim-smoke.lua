@@ -1,4 +1,4 @@
--- Smoke test for the Salesforce setup. Run by `scripts/bootstrap.sh check`:
+-- Smoke test for the Salesforce setup. Run by `./install.sh` (and `./install.sh --check`), which does:
 --   cd <sfdx project> && nvim --headless -u <config>/init.lua -c "luafile nvim-smoke.lua"
 -- Prints one "PASS|FAIL <what>" line per check and exits with the number of failures.
 local fails = 0
