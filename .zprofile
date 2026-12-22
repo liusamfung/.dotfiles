@@ -13,5 +13,5 @@ for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew; do
   fi
 done
 
-# User-level tools: mise, pipx apps, yt-dlp, codex
+# User-level tools: mise, pipx apps, codex
 export PATH="$HOME/.local/bin:$PATH"

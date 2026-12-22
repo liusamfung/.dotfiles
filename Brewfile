@@ -24,6 +24,7 @@ brew "fd"
 
 # yazi previews and plugins (images, pdf, svg, video, archives)
 brew "ffmpeg"
+brew "yt-dlp"  # used by the Raycast video downloader; brings deno, which YouTube needs
 brew "sevenzip"
 brew "poppler"
 brew "resvg"
