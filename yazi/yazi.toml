@@ -58,6 +58,15 @@ rar = [
     # Publica el evento que atiende plugins/rar-extract.yazi (igual que el opener `extract` de fabrica).
     { run = 'ya pub rar-extract --list %s', desc = "Extract RAR (ouch)", for = "unix" },
 ]
+# `reveal` closes every open rule (yazi's defaults and ours), so AirDrop added here shows in Shift+O for any
+# file, folder or mixed selection. Redefining an opener replaces it: the first two lines copy yazi's defaults.
+# AirDrop must not be first: an opener's first line is what runs when `reveal` is the one opened directly.
+reveal = [
+    { run = 'open -R %s1', desc = "Reveal", for = "macos" },
+    { run = 'clear; exiftool %s1; echo "Press enter to exit"; read _', desc = "Show EXIF", block = true, for = "unix" },
+    # `orphan`: the AirDrop window stays open (and keeps sending) even if yazi is closed.
+    { run = '"$HOME/dotfiles/scripts/airdrop.js" %s', desc = "Send with AirDrop", orphan = true, for = "macos" },
+]
 voicememo = [
     # Convierte a m4a (Voice Memos no acepta .opus) y lo importa. Sin `block`: corre como tarea de fondo.
     { run = '"$HOME/dotfiles/scripts/wa2memo.sh" %s', desc = "Enviar a Voice Memos", for = "macos" },
