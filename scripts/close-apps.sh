@@ -5,7 +5,9 @@
 
 FORCE="$1"
 
-KEEP_OPEN=("Finder" "Dock" "SystemUIServer" "ControlCenter" "NotificationCenter" "Hammerspoon" "kitty" "WhatsApp" "Microsoft Outlook")
+# Names are the process names System Events reports, which are not always the app's file name:
+# "Aibo" is the process of "Claude Duet.app".
+KEEP_OPEN=("Finder" "Dock" "SystemUIServer" "ControlCenter" "NotificationCenter" "Hammerspoon" "kitty" "WhatsApp" "Microsoft Outlook" "Google Chrome" "Aibo" "Claude")
 
 should_skip() {
   local name="$1"
